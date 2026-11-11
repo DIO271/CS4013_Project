@@ -5,10 +5,18 @@ public class Module{
     Student[] students;
     int semester;
 
-    Module(String moduleCode, String name, String professor, int semester){
+    public Module(String moduleCode, String name, String professor, int semester){
         this.moduleCode = moduleCode;
         this.name = name;
         this.professor = professor;
         this.semester = semester;
+    }
+
+    public Module(String line){
+        System.out.println("No proper constructor");
+    }
+
+    public String toString(){
+        return name;
     }
 }
