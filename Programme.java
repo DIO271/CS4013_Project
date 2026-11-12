@@ -1,15 +1,15 @@
+import java.util.ArrayList;
+
 public class Programme{
     Module[] modules;
     String name;
     String programmeCode;
+    ArrayList<Student> students;
 
     public Programme(String programmeCode, String name) {
         this.programmeCode = programmeCode;
         this.name = name;
-    }
-
-    public Programme(String line) {
-        System.out.println("No proper constructor");
+        students = new ArrayList<Student>();
     }
 
     public String getCode(){
@@ -18,6 +18,10 @@ public class Programme{
 
     public void addModule(Module module){
         System.out.println("Adding module");
+    }
+
+    public void addStudent(Student student){
+        System.out.println("Adding student");
     }
 
     public String toString(){
