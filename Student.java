@@ -12,4 +12,8 @@ public class Student{
         this.year = year;
         this.programme = programme;
     }
+
+    public Transcript getTranscript(){
+        return transcript;
+    }
 }

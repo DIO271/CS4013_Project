@@ -73,7 +73,22 @@ class RecordsSystemSimulation{
                 System.out.println("Generating Transcript");
             }
             else if(command.equals("I")){
-                System.out.println("Identifying Progression Status");
+                System.out.println("Input programme code: ");
+                String programmeCode = scanner.nextLine().toUpperCase();
+                Programme programme = findProgramme(programmeCode);
+                if(programme.getCode().equals("0000")){
+                    continue;
+                }
+                System.out.println("Input student id: ");
+                String id = scanner.nextLine();
+                Transcript studentTranscript = programme.getStudent(id).getTranscript();
+                double QCP = studentTranscript.getQCP();
+                if(QCP < programme.passingQCP){
+                    System.out.println("You have not passed");
+                }
+                else{
+                    System.out.println("You passed");
+                }
             }
             else if(command.equals("Q")){
                 more = false;

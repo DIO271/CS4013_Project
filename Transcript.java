@@ -7,4 +7,7 @@ public class Transcript{
         grades = new HashMap<Module, Double>();   
     }
 
+    public double getQCP(){
+        return 4.0;
+    }
 }

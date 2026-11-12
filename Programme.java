@@ -1,3 +1,4 @@
+import java.rmi.StubNotFoundException;
 import java.util.ArrayList;
 
 public class Programme{
@@ -5,6 +6,7 @@ public class Programme{
     String name;
     String programmeCode;
     ArrayList<Student> students;
+    double passingQCP = 2.0;
 
     public Programme(String programmeCode, String name) {
         this.programmeCode = programmeCode;
@@ -22,6 +24,10 @@ public class Programme{
 
     public void addStudent(Student student){
         System.out.println("Adding student");
+    }
+
+    public Student getStudent(String studentId){
+        return students.get(0);
     }
 
     public String toString(){
