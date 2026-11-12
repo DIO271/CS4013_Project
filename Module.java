@@ -1,12 +1,14 @@
-public class Module{
-    String moduleCode;
+import java.util.ArrayList;
+
+public class Module {
+    String code;
     String name;
     String professor;
-    Student[] students;
+    ArrayList<Student> students;
     int semester;
 
-    Module(String moduleCode, String name, String professor, int semester){
-        this.moduleCode = moduleCode;
+    Module(String code, String name, String professor, int semester) {
+        this.code = code;
         this.name = name;
         this.professor = professor;
         this.semester = semester;
