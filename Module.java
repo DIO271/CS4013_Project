@@ -13,4 +13,12 @@ public class Module {
         this.professor = professor;
         this.semester = semester;
     }
+
+    public Module(String line) {
+        System.out.println("No proper constructor");
+    }
+
+    public String toString() {
+        return name;
+    }
 }
