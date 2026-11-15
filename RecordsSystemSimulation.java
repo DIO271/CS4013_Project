@@ -20,7 +20,7 @@ class RecordsSystemSimulation{
                     System.out.println("Input student name: ");
                     String name = scanner.nextLine();
                     System.out.println("Input student id: ");
-                    String id = scanner.nextLine();
+                    int id = scanner.nextInt();
                     System.out.println("Input year of study: ");
                     int year = scanner.nextInt();
                     System.out.println("Input programme code: ");
@@ -60,7 +60,7 @@ class RecordsSystemSimulation{
                 System.out.println("Input student name: ");
                 String name = scanner.nextLine();
                 System.out.println("Input student id: ");
-                String id = scanner.nextLine();
+                int id = scanner.nextInt();
                 System.out.println("Input programme code: ");
                 String programmeCode = scanner.nextLine().toUpperCase();
                 Programme programme = findProgramme(programmeCode);

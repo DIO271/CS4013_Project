@@ -12,6 +12,15 @@ public class Module {
         this.semester = semester;
     }
 
+    public String getCode() {
+        return code;
+    }
+    
+    public String getName() {
+        return name;
+    }
+    
+    @Override
     public String toString() {
         return name;
     }
