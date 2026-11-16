@@ -17,6 +17,10 @@ public class Programme{
     public String getCode(){
         return "1234";
     }
+    
+    public String getName(){
+        return name;
+    }
 
     public void addModule(Module module){
         System.out.println("Adding module");

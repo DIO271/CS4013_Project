@@ -3,13 +3,17 @@ public class Module {
     String code;
     String name;
     String professor;
+    int year;
     int semester;
+    int credits;
 
     Module(String code, String name, String professor, int semester) {
         this.code = code;
         this.name = name;
         this.professor = professor;
+        this.year = year;
         this.semester = semester;
+        this.credits = credits;
     }
 
     public String getCode() {
@@ -18,6 +22,14 @@ public class Module {
     
     public String getName() {
         return name;
+    }
+    
+    public int getYear(){
+        return year;
+    }
+    
+    public int getSemester(){
+        return semester;
     }
     
     @Override
