@@ -9,7 +9,7 @@ public class Student{
     private Programme programme;
     private ArrayList<ModuleResult> grades;
 
-    public Student(String name, int id, int year, Programme programme) {
+    public Student(String name, int id, int year,int semester, Programme programme) {
         this.name = name;
         this.id = id;
         this.year = year;
@@ -51,43 +51,84 @@ public class Student{
         System.out.printf("+------------------------------------------------------------------------------------------------------------------------+\n");
         System.out.printf("Name: %s\n\n", name);
         System.out.printf("Course: %s - %s\n\n", programme.getCode(), programme.getName());
-        for(int i = 1; i <= semester; i++){
+        for(int i = 1; i <= (2*year - semester%2); i++){
             int year;
+            int sem;
             if(semester%2==0){
                 year = semester/2;
+                sem = 2;
             }else{
                 year = (semester+1)/2;
+                sem = 1;
             }
             System.out.printf("+--------------------------------------------------------------------------------------------+---------------------------+\n");
-            System.out.printf("| Year %d         Semester %d                                                                  |            Session To-Date|\n", year, i);
+            System.out.printf("| Year %d         Semester %d                                                                  |         Session    To-Date|\n", year, i);
             System.out.printf("|                                                                                            |                           |\n");
-            System.out.printf("|Module       Title                                                        Grade   Credits   |QCS         1.000          |\n");
-            System.out.printf("|                                                                                            |QCA         30.00   30.00  |\n");
+            System.out.printf("|Module       Title                                                        Grade   Credits   |QCA      %.2f       %.2f   |\n", calculateQCA(year, sem), calculateCumulativeQCA(year, sem));
+            System.out.printf("|                                                                                            |                           |\n");
             for(ModuleResult m: grades){
                 if(m.getModule().getYear() == year && m.getModule().getSemester()%2 == semester%2){
-                    System.out.printf("|%6s       %50s             %s      %d       |Cred Hours  30.00   30.00  |\n", m.getModule().getCode(), m.getModule().getName(), m.getGrade());
+                    System.out.printf("|%-6s       %-50s             %s      %d       |                           |\n", m.getModule().getCode(), m.getModule().getName(), m.getGrade(), m.getModule().getCredits());
                 }
             }            
             System.out.printf("+--------------------------------------------------------------------------------------------+---------------------------+\n\n");
         }
     }
     
-    public double calculateQCA(){
+    private double calculateCumulativeQCA(int year, int semester){
         double total = 0.00;
         int sem = 2*year - semester%2;
-        if(year >= 1){
-            if(year == 1 && semester == 1){
-                return calculateQCS(1,1);
-            }else{
-                total += calculateQCS(1,1);
+        if(year == 1){
+            if(semester == 1){
+                return calculateQCA(1,1);
+            }else if(semester == 2){
+                total += calculateQCA(1,1);
+                total += calculateQCA(1,2);
+                return total/2;
             }
-            
+        }else if(year == 2){
+            if(semester == 1){
+                return calculateQCA(2,1);
+            }else if(semester == 2){
+                total += calculateQCA(2,1);
+                total += calculateQCA(2,2);
+                return total/2;
+            }
+        }else if(year == 3){
+            if(semester == 1){
+                total += calculateQCA(2,1);
+                total += calculateQCA(2,2);
+                total += 2 * calculateQCA(3,1);
+                return total/4;
+            }else if(semester == 2){
+                total += calculateQCA(2,1);
+                total += calculateQCA(2,2);
+                total += 2 * calculateQCA(3,1);
+                total += 2 * calculateQCA(3,2);
+                return total/6;
+            }
+        }else if(year == 4){
+            if(semester == 1){
+                total += calculateQCA(2,1);
+                total += calculateQCA(2,2);
+                total += 2 * calculateQCA(3,1);
+                total += 2 * calculateQCA(3,2);
+                total += 2 * calculateQCA(4,1);
+                return total/8;
+            }else if(semester == 2){
+                total += calculateQCA(2,1);
+                total += calculateQCA(2,2);
+                total += 2 * calculateQCA(3,1);
+                total += 2 * calculateQCA(3,2);
+                total += 2 * calculateQCA(4,1);
+                total += 2 * calculateQCA(4,2);
+                return total/10;
+            }
         }
-        
         return 0;
     }
     
-    public double calculateQCS(int year, int semester){
+    private double calculateQCA(int year, int semester){
         double total = 0.00;
         int modules = 0;
         for(ModuleResult m: grades){
