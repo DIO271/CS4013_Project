@@ -59,11 +59,11 @@ public class Student{
         for(int i = 1; i <= (2*year - semester%2); i++){
             int year;
             int sem;
-            if(semester%2==0){
-                year = semester/2;
+            if(i%2==0){
+                year = i/2;
                 sem = 2;
             }else{
-                year = (semester+1)/2;
+                year = (i+1)/2;
                 sem = 1;
             }
             System.out.printf("+--------------------------------------------------------------------------------------------+---------------------------+\n");
@@ -72,7 +72,7 @@ public class Student{
             System.out.printf("|Module       Title                                                        Grade   Credits   |QCA      %.2f       %.2f   |\n", calculateQCA(year, sem), calculateCumulativeQCA(year, sem));
             System.out.printf("|                                                                                            |                           |\n");
             for(ModuleResult m: grades){
-                if(m.getModule().getYear() == year && m.getModule().getSemester()%2 == semester%2){
+                if(m.getModule().getYear() == year && m.getModule().getSemester() == sem){
                     System.out.printf("|%-6s       %-50s             %s      %d       |                           |\n", m.getModule().getCode(), m.getModule().getName(), m.getGrade(), m.getModule().getCredits());
                 }
             }            

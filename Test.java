@@ -1,12 +1,14 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+import java.util.Random;
 
 public class Test
 {
     public static void main(String[] args){
         Student me = new Student("Conor Heffernan", 25442872, 2, 1, new Programme("LM124", "Common Entry Mathematics"));
         System.out.println("Student Object Created");
+        Random rng = new Random();
         try{
             Scanner input = new Scanner(new File("modules.csv"));
             System.out.println("File Opened");
@@ -20,7 +22,7 @@ public class Test
                 String professor = details[5];
                 int credits = Integer.parseInt(details[6]);
                 System.out.println("Details Recorded");
-                me.addResult(new Module(code, name, year, semester, professor, credits), 72);
+                me.addResult(new Module(code, name, year, semester, professor, credits), 30 + rng.nextInt(71));
                 System.out.println("Result Added");
             }
             me.printTranscript();
