@@ -1,8 +1,7 @@
 import java.io.File;
-import java.io.FileReader;
-import java.util.Scanner;
-import java.util.Formatter;
 import java.io.FileNotFoundException;
+import java.util.Scanner;
+
 public class Test
 {
     public static void main(String[] args){

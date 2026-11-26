@@ -1,6 +1,7 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+
 public class Student{
     private String name;
     private int id;
@@ -36,6 +37,10 @@ public class Student{
     
     public void addResult(Module module, double score){
         grades.add(new ModuleResult(module, score));    
+    }
+
+    public boolean identifyProgressionStatus(){
+        return (calculateQCA(year, semester) >= programme.passingQCP);
     }
     
     public void printTranscript(){

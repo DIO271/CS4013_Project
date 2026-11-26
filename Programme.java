@@ -15,7 +15,7 @@ public class Programme{
     }
 
     public String getCode(){
-        return "1234";
+        return programmeCode;
     }
     
     public String getName(){
@@ -27,11 +27,16 @@ public class Programme{
     }
 
     public void addStudent(Student student){
-        System.out.println("Adding student");
+        students.add(student);
     }
 
-    public Student getStudent(String studentId){
-        return students.get(0);
+    public Student getStudent(int studentId){
+        for (Student student : students) {
+            if(student.getID() == studentId){
+                return student;
+            }
+        }
+        return new Student("Null", 0, 0, 0, null);
     }
 
     public String toString(){

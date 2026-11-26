@@ -8,92 +8,108 @@ class RecordsSystemSimulation{
         Scanner scanner = new Scanner(System.in);
         boolean more = true;
 
-        
         while(more){
             System.out.println("A)dd    R)egister Student    G)enerate Transcript    I)dentify Progression Status    Q)uit");
             String command = scanner.nextLine().toUpperCase();
 
-            if(command.equals("A")){
-                System.out.println("S)tudent M)odule P)rogramme");
-                command = scanner.nextLine().toUpperCase();
-                if(command.equals("S")){
-                    System.out.println("Input student name: ");
-                    String name = scanner.nextLine();
-                    System.out.println("Input student id: ");
-                    int id = scanner.nextInt();
-                    System.out.println("Input year of study: ");
-                    int year = scanner.nextInt();
-                    System.out.println("Input programme code: ");
-                    String programmeCode = scanner.nextLine().toUpperCase();
+            switch (command){
+                
+                case "A":
+                {
+                    System.out.println("M)odule P)rogramme");
+                    command = scanner.nextLine().toUpperCase();
+                    switch (command) {
+
+                        case "M" :
+                        {
+                            System.out.println("[Programme Code], [Module Code], [Module Name], [Year], [Semester], [Professor Name], [Credits]");
+                            String[] arguments = scanner.nextLine().split(",");
+                            String programmeCode = arguments[0].trim().toUpperCase();
+                            Programme programme = findProgramme(programmeCode);
+                            if(programme.getCode().equals("0000")){
+                                continue;
+                            }
+                            String code = arguments[1].trim().toUpperCase();
+                            String name = arguments[2].trim();
+                            int year = Integer.parseInt(arguments[3].trim());
+                            int semester = Integer.parseInt(arguments[4].trim());
+                            String profName = arguments[5].trim();
+                            int credits = Integer.parseInt(arguments[6].trim());
+                            programme.addModule(new Module(code, name, year, semester, profName, credits));
+                            break;
+                        }
+
+                        case "P":
+                        {
+                            System.out.println("[Programme Code], [Programme Name]");
+                            String[] arguments = scanner.nextLine().split(",");
+                            String code = arguments[0].trim().toUpperCase();
+                            String name = arguments[1].trim();
+                            programmes.add(new Programme(code, name));
+                            break;
+                        }
+                    }
+                    break;
+                }
+                case "R":
+                {
+                    System.out.println("[Student Name], [Student ID], [Year], [Semester], [Programme Code]");
+                    String[] arguments = scanner.nextLine().split(",");
+                    String name = arguments[0].trim();
+                    int id = Integer.parseInt(arguments[1].trim());
+                    int year = Integer.parseInt(arguments[2].trim());;
+                    int semester = Integer.parseInt(arguments[3].trim());;
+                    String programmeCode = arguments[4].trim().toUpperCase();
                     Programme programme = findProgramme(programmeCode);
                     if(programme.getCode().equals("0000")){
                         continue;
                     }
-                    programme.addStudent(new Student(name, id, year, programme));
+                    programme.addStudent(new Student(name, id, year, semester, programme));
+                    break;
                 }
-                else if(command.equals("M")){
-                    System.out.println("Input programme code: ");
-                    String programmeCode = scanner.nextLine().toUpperCase();
+                
+                case "G":
+                {
+                    System.out.println("[Programme Code], [Student ID]");
+                    String[] arguments = scanner.nextLine().split(",");
+                    String programmeCode = arguments[0].trim().toUpperCase();
                     Programme programme = findProgramme(programmeCode);
                     if(programme.getCode().equals("0000")){
                         continue;
                     }
-                    System.out.println("Input module code: ");
-                    String code = scanner.nextLine();
-                    System.out.println("Input module name: ");
-                    String name = scanner.nextLine();
-                    System.out.println("Input professor name: ");
-                    String profName = scanner.nextLine();
-                    System.out.println("Input semester: ");
-                    int semester = scanner.nextInt();
-                    programme.addModule(new Module(code, name, profName, semester));
+                    int id = Integer.parseInt(arguments[1].trim());
+                    Student student = programme.getStudent(id);
+                    student.printTranscript();
+                    break;
                 }
-                else if(command.equals("P")){
-                    System.out.println("Input programme code: ");
-                    String code = scanner.nextLine();
-                    System.out.println("Input programme name: ");
-                    String name = scanner.nextLine();
-                    programmes.add(new Programme(code, name));
+                
+                case "I":
+                {
+                    System.out.println("[Programme Code], [Student ID]");
+                    String[] arguments = scanner.nextLine().split(",");
+                    String programmeCode = arguments[0].trim().toUpperCase();
+                    Programme programme = findProgramme(programmeCode);
+                    if(programme.getCode().equals("0000")){
+                        continue;
+                    }
+                    int id = Integer.parseInt(arguments[1].trim());
+                    Student student = programme.getStudent(id);
+                    if(student.identifyProgressionStatus()){
+                        System.out.println("You have not passed");
+                    }
+                    else{
+                        System.out.println("You passed");
+                    }
+                    break;
                 }
-            }
-            else if(command.equals("R")){
-                System.out.println("Input student name: ");
-                String name = scanner.nextLine();
-                System.out.println("Input student id: ");
-                int id = scanner.nextInt();
-                System.out.println("Input programme code: ");
-                String programmeCode = scanner.nextLine().toUpperCase();
-                Programme programme = findProgramme(programmeCode);
-                if(programme.getCode().equals("0000")){
-                    continue;
+                case "Q":
+                {
+                    more = false;
+                    break;
                 }
-                programme.addStudent(new Student(name, id, 1, programme));
-            }
-            else if(command.equals("G")){
-                System.out.println("Generating Transcript");
-            }
-            else if(command.equals("I")){
-                System.out.println("Input programme code: ");
-                String programmeCode = scanner.nextLine().toUpperCase();
-                Programme programme = findProgramme(programmeCode);
-                if(programme.getCode().equals("0000")){
-                    continue;
-                }
-                System.out.println("Input student id: ");
-                String id = scanner.nextLine();
-                Transcript studentTranscript = programme.getStudent(id).getTranscript();
-                double QCP = studentTranscript.getQCP();
-                if(QCP < programme.passingQCP){
-                    System.out.println("You have not passed");
-                }
-                else{
-                    System.out.println("You passed");
-                }
-            }
-            else if(command.equals("Q")){
-                more = false;
             }
         }
+        scanner.close();
     }
 
     public static Programme findProgramme(String programmeCode){
