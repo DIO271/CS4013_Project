@@ -3,16 +3,23 @@ import java.util.Scanner;
 
 class RecordsSystemSimulation{
     static ArrayList<Programme> programmes = new ArrayList<Programme>();
+    static ArrayList<Account> accounts = new ArrayList<Account>();
+    static Account loggedAccount = null;
 
     public static void main(String[] args){
         Scanner scanner = new Scanner(System.in);
         boolean more = true;
 
         while(more){
-            System.out.println("A)dd    R)egister Student    G)enerate Transcript    I)dentify Progression Status    Q)uit");
+            System.out.println("L)ogin  A)dd    R)egister Student    G)enerate Transcript    I)dentify Progression Status    Q)uit");
             String command = scanner.nextLine().toUpperCase();
 
             switch (command){
+
+                case "L":
+                {
+                    login(scanner);
+                }
                 
                 case "A":
                 {
@@ -64,7 +71,9 @@ class RecordsSystemSimulation{
                     if(programme.getCode().equals("0000")){
                         continue;
                     }
-                    programme.addStudent(new Student(name, id, year, semester, programme));
+                    Student student = new Student(name, id, year, semester, programme);
+                    programme.addStudent(student);
+                    accounts.add(student);
                     break;
                 }
                 
@@ -121,5 +130,54 @@ class RecordsSystemSimulation{
             }
         }
         return chosenProgramme;
+    }
+
+    public static Account findAccount(String login){
+        Account chosenAccount = null;
+        for (int i = 0; i < accounts.size(); i++) {
+            if(accounts.get(i).getLogin().equals(login)){
+                chosenAccount = accounts.get(i);
+            }
+        }
+        return chosenAccount;
+    }
+
+    public static void login(Scanner scanner){
+        boolean done = false;
+        while(!done){
+            System.out.println("R)egister   L)ogin");
+            String command = scanner.nextLine().toUpperCase();
+            switch (command) {
+                case "R":
+                {
+                    System.out.println("[Name], [Login], [Password], [Programme Code]");
+                    String[] arguments = scanner.nextLine().split(",");
+                    String name =  arguments[0].trim();
+                    String login =  arguments[1].trim();
+                    String password =  arguments[2].trim();
+                    String programmeCode = arguments[3].trim().toUpperCase();
+                    Programme programme = findProgramme(programmeCode);
+                    if(programme.getCode().equals("0000")){
+                        continue;
+                    }
+                    accounts.add(new Faculty(name, programme, login, password));
+                    done = true;
+                    break;
+                }
+                case "L":
+                {
+                    System.out.println("[Login], [Password]");
+                    String[] arguments = scanner.nextLine().split(",");
+                    String login =  arguments[0].trim();
+                    String password =  arguments[1].trim();
+                    Account account = findAccount(login);
+                    if(account.login(password)){
+                        loggedAccount = account;
+                    }
+                    done = true;
+                    break;
+                }
+            }
+        }
     }
 }

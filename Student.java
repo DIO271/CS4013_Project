@@ -2,7 +2,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
-public class Student{
+public class Student extends Account{
     private String name;
     private int id;
     private int year;
@@ -10,17 +10,12 @@ public class Student{
     private Programme programme;
     private ArrayList<ModuleResult> grades;
 
-    public Student(String name, int id, int year,int semester, Programme programme) {
-        this.name = name;
+    public Student(String name, int id, int year, int semester, Programme programme) {
+        super(name, programme);
         this.id = id;
         this.year = year;
         this.semester = semester;
-        this.programme = programme;
         this.grades = new ArrayList<>();
-    }
-    
-    public String getName(){
-        return name;
     }
     
     public int getID(){
@@ -29,10 +24,6 @@ public class Student{
     
     public int getYear(){
         return year;
-    }
-
-    public Programme getProgramme(){
-        return programme;
     }
     
     public void addResult(Module module, double score){
