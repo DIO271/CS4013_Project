@@ -2,16 +2,17 @@ import java.rmi.StubNotFoundException;
 import java.util.ArrayList;
 
 public class Programme{
-    Module[] modules;
     String name;
     String programmeCode;
     ArrayList<Student> students;
+    ArrayList<Module> modules;
     double passingQCP = 2.0;
 
     public Programme(String programmeCode, String name) {
         this.programmeCode = programmeCode;
         this.name = name;
         students = new ArrayList<Student>();
+        modules = new ArrayList<Module>();
     }
 
     public String getCode(){
@@ -23,7 +24,7 @@ public class Programme{
     }
 
     public void addModule(Module module){
-        System.out.println("Adding module");
+        modules.add(module);
     }
 
     public void addStudent(Student student){
@@ -39,6 +40,7 @@ public class Programme{
         return new Student("Null", 0, 0, 0, null);
     }
 
+    @Override
     public String toString(){
         return name;
     }

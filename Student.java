@@ -45,8 +45,8 @@ public class Student extends Account{
         System.out.printf("|%s                          Student Full Transcript                                       %8d             |\n", date.format(formatter), id);
         System.out.printf("|                                                                                                                        |\n");
         System.out.printf("+------------------------------------------------------------------------------------------------------------------------+\n");
-        System.out.printf("Name: %s\n\n", name);
-        System.out.printf("Course: %s - %s\n\n", programme.getCode(), programme.getName());
+        System.out.printf("Name: %s\n\n", super.getName());
+        System.out.printf("Course: %s - %s\n\n", super.getProgramme().getCode(), super.getProgramme().getName());
         for(int i = 1; i <= (2*year - semester%2); i++){
             int year;
             int sem;
