@@ -25,12 +25,16 @@ public class Student extends Account{
         return year;
     }
     
+    public int getSemester(){
+        return semester;
+    }
+    
     public void addResult(Module module, double score){
         grades.add(new ModuleResult(module, score));    
     }
 
     public boolean identifyProgressionStatus(){
-        return (calculateCumulativeQCA(year, semester) >= super.getProgramme().passingQCP);
+        return (calculateQCA(year, semester) >= super.getProgramme().getPassingQCA());
     }
     
     public void printTranscript(){
@@ -70,7 +74,7 @@ public class Student extends Account{
         }
     }
     
-    private double calculateCumulativeQCA(int year, int semester){
+    public double calculateCumulativeQCA(int year, int semester){
         double total = 0.00;
         int sem = 2*year - semester%2;
         if(year == 1){
@@ -123,7 +127,7 @@ public class Student extends Account{
         return 0;
     }
     
-    private double calculateQCA(int year, int semester){
+    public double calculateQCA(int year, int semester){
         double total = 0.00;
         int modules = 0;
         for(ModuleResult m: grades){

@@ -108,11 +108,12 @@ class Simulation{
                         }
                         int id = Integer.parseInt(arguments[1].trim());
                         Student student = programme.getStudent(id);
+                        System.out.printf("\nPROGRESSION STATUS:\nYear %d, Semester %d\nPassing QCA: %.2f\nYour QCA:    %.2f\n",student.getYear(), student.getSemester(), programme.getPassingQCA(), student.calculateQCA(student.getYear(),student.getSemester()));
                         if(student.identifyProgressionStatus()){
-                            System.out.println("You have not passed");
+                            System.out.println("You have passed.");
                         }
                         else{
-                            System.out.println("You passed");
+                            System.out.println("You have not passed.");
                         }
                         break;
                     }
@@ -221,7 +222,7 @@ class Simulation{
         }
 
         try{
-            Scanner input = new Scanner(new File("modules.csv"));
+            Scanner input = new Scanner(new File("modules_lm124.csv"));
             while(input.hasNext()){
                 String line = input.nextLine();
                 String[] details = line.split(",");
@@ -234,6 +235,30 @@ class Simulation{
                 Module module = new Module(code, name, year, semester, professor, credits);
                 programmes.get(0).addModule(module);
                 programmes.get(0).getStudent(25442872).addResult(module, 30.00 + rng.nextInt(71));
+                programmes.get(0).getStudent(25447955).addResult(module, 30.00 + rng.nextInt(71));
+                
+            }
+            input.close();
+        }catch (FileNotFoundException e){
+            System.err.println("Error reading the modules.csv file\n" + e);
+        }
+        
+        try{
+            Scanner input = new Scanner(new File("modules_lm121.csv"));
+            while(input.hasNext()){
+                String line = input.nextLine();
+                String[] details = line.split(",");
+                String code = details[1];
+                String name = details[2];
+                int year = Integer.parseInt(details[3]);
+                int semester = Integer.parseInt(details[4]);
+                String professor = details[5];
+                int credits = Integer.parseInt(details[6]);
+                Module module = new Module(code, name, year, semester, professor, credits);
+                programmes.get(1).addModule(module);
+                programmes.get(1).getStudent(25464183).addResult(module, 30.00 + rng.nextInt(71));
+                programmes.get(1).getStudent(25426974).addResult(module, 30.00 + rng.nextInt(71));
+                
             }
             input.close();
         }catch (FileNotFoundException e){
