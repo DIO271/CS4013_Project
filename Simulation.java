@@ -129,13 +129,9 @@ class Simulation{
     public static Programme findProgramme(String programmeCode){
         Programme chosenProgramme = new Programme("0000", "Null");
         for (Programme programme : programmes) {
-            String code = programme.getCode();
-            if(programme.getCode().equals(programmeCode)){
+            if(programme.getCode().trim().equalsIgnoreCase(programmeCode.trim())){
                 chosenProgramme = programme;
                 break;
-            }else if(!(programme.getCode().equals(programmeCode))){
-                code = "LM124!"; 
-                System.out.println("Codes Not Equal");
             }
         }
         return chosenProgramme;
@@ -192,29 +188,29 @@ class Simulation{
 
     public static void addDetails(){
         Random rng = new Random();
-        
+
         try{
             Scanner input = new Scanner(new File("programmes.csv"));
             while(input.hasNext()){
                 String[] details = input.nextLine().split(",");
-                String code = details[0];
-                String name = details[1];
+                String code = details[1].trim().toUpperCase();
+                String name = details[2].trim();
                 programmes.add(new Programme(code, name));
             }
             input.close();
         }catch (FileNotFoundException e){
             System.err.println("Error reading the modules.csv file\n" + e);
         }
-        
+
         try{
             Scanner input = new Scanner(new File("students.csv"));
             while(input.hasNext()){
                 String[] details = input.nextLine().split(",");
-                String name = details[0];
-                int id = Integer.parseInt(details[1]);
-                int year = Integer.parseInt(details[2]);
-                int semester = Integer.parseInt(details[3]);
-                Programme programme = findProgramme(details[4].trim());
+                String name = details[1];
+                int id = Integer.parseInt(details[2]);
+                int year = Integer.parseInt(details[3]);
+                int semester = Integer.parseInt(details[4]);
+                Programme programme = findProgramme(details[5].trim());
                 Student student = new Student(name, id, year, semester, programme);
                 accounts.add(student);
                 programme.addStudent(student);
@@ -223,8 +219,7 @@ class Simulation{
         }catch (FileNotFoundException e){
             System.err.println("Error reading the modules.csv file\n" + e);
         }
-        
-        
+
         try{
             Scanner input = new Scanner(new File("modules.csv"));
             while(input.hasNext()){

@@ -7,7 +7,6 @@ public class Student extends Account{
     private int id;
     private int year;
     private int semester;
-    private Programme programme;
     private ArrayList<ModuleResult> grades;
 
     public Student(String name, int id, int year, int semester, Programme programme) {
@@ -31,7 +30,7 @@ public class Student extends Account{
     }
 
     public boolean identifyProgressionStatus(){
-        return (calculateQCA(year, semester) >= programme.passingQCP);
+        return (calculateCumulativeQCA(year, semester) >= super.getProgramme().passingQCP);
     }
     
     public void printTranscript(){
