@@ -21,10 +21,10 @@ class Simulation {
         while (more) {
             if (loggedAccount instanceof Faculty) {
                 System.out.println(
-                        "A)dd    R)egister Student    G)enerate Transcript    I)dentify Progression Status   L)og out    Q)uit");
+                        "\n(A) Add    (R) Register Student    (G) Generate Transcript    (I) Identify Progression Status    (L) Log out    (Q) Quit");
             } else if (loggedAccount instanceof Student) {
                 System.out.println(
-                        "G)enerate Transcript    I)dentify Progression Status  C)alculate QCA  L)og out    Q)uit");
+                        "\n(G) Generate Transcript    (I) Identify Progression Status    (C) Calculate QCA    (L) Log out    (Q) Quit");
             }
             String command = scanner.nextLine().toUpperCase();
 
@@ -34,7 +34,7 @@ class Simulation {
                         System.out.println("You have no permission to use this command");
                         continue;
                     }
-                    System.out.println("M)odule P)rogramme G)rade");
+                    System.out.println("(M) Module    (P) Programme    (G) Grade");
                     command = scanner.nextLine().toUpperCase();
                     switch (command) {
 
@@ -179,7 +179,7 @@ class Simulation {
                         continue;
                     } else if (loggedAccount instanceof Student) {
                         Student current = (Student) loggedAccount;
-                        System.out.println("S)emester O)verall");
+                        System.out.println("(S) Semester    (O) Overall");
                         command = scanner.nextLine().toUpperCase();
                         switch (command) {
                             case "S": {
@@ -250,7 +250,7 @@ class Simulation {
     public static void login() {
         boolean done = false;
         while (!done) {
-            System.out.println("R)egister as faculty   L)ogin");
+            System.out.println("\n(R) Register as faculty    (L) Login");
             String command = scanner.nextLine().toUpperCase();
             switch (command) {
                 case "R": {
@@ -310,11 +310,17 @@ class Simulation {
         return arguments;
     }
 
+    public static File getCsv(String name) {
+        return new File(Paths.get(csvPath, name).toString());
+    }
+
     public static void addDetails() {
         Random rng = new Random();
+        String csv;
 
+        csv = "programmes.csv";
         try {
-            Scanner input = new Scanner(new File(Paths.get(csvPath, "programmes.csv").toString()));
+            Scanner input = new Scanner(getCsv(csv));
             while (input.hasNext()) {
                 String[] details = input.nextLine().split(",");
                 String code = details[1].trim().toUpperCase();
@@ -323,11 +329,12 @@ class Simulation {
             }
             input.close();
         } catch (FileNotFoundException e) {
-            System.err.println("Error reading the programmes.csv file\n" + e);
+            System.err.printf("Error reading the %s file\n" + e, csv);
         }
 
+        csv = "students.csv";
         try {
-            Scanner input = new Scanner(Paths.get(csvPath, "students.csv").toFile());
+            Scanner input = new Scanner(getCsv(csv));
             while (input.hasNext()) {
                 String[] details = input.nextLine().split(",");
                 String name = details[1];
@@ -341,11 +348,12 @@ class Simulation {
             }
             input.close();
         } catch (FileNotFoundException e) {
-            System.err.println("Error reading the students.csv file\n" + e);
+            System.err.printf("Error reading the %s file\n" + e, csv);
         }
 
+        csv = "modules_lm124.csv";
         try {
-            Scanner input = new Scanner(Paths.get(csvPath, "modules_lm124.csv").toFile());
+            Scanner input = new Scanner(getCsv(csv));
             while (input.hasNext()) {
                 String line = input.nextLine();
                 String[] details = line.split(",");
@@ -363,11 +371,12 @@ class Simulation {
             }
             input.close();
         } catch (FileNotFoundException e) {
-            System.err.println("Error reading the modules_lm124.csv file\n" + e);
+            System.err.printf("Error reading the %s file\n" + e, csv);
         }
 
+        csv = "modules_lm121.csv";
         try {
-            Scanner input = new Scanner(Paths.get(csvPath, "modules_lm121.csv").toFile());
+            Scanner input = new Scanner(getCsv(csv));
             while (input.hasNext()) {
                 String line = input.nextLine();
                 String[] details = line.split(",");
@@ -385,7 +394,7 @@ class Simulation {
             }
             input.close();
         } catch (FileNotFoundException e) {
-            System.err.println("Error reading the modules_lm121.csv file\n" + e);
+            System.err.printf("Error reading the %s file\n" + e, csv);
         }
     }
 
