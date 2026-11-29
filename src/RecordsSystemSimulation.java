@@ -1,30 +1,29 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-class RecordsSystemSimulation{
+class RecordsSystemSimulation {
     static ArrayList<Programme> programmes = new ArrayList<Programme>();
     static ArrayList<Account> accounts = new ArrayList<Account>();
     static Account loggedAccount;
     static Scanner scanner = new Scanner(System.in);
 
-    public static void main(String[] args){
+    public static void main(String[] args) {
         boolean more = true;
         accounts.add(new Faculty("Admin", new Programme("0", "null"), "admin", "admin"));
         login();
 
-        while(more){
-            if(loggedAccount instanceof Faculty){
-                System.out.println("A)dd    R)egister Student    G)enerate Transcript    I)dentify Progression Status   L)og out    Q)uit");
-            }
-            else if (loggedAccount instanceof Student){
+        while (more) {
+            if (loggedAccount instanceof Faculty) {
+                System.out.println(
+                        "A)dd    R)egister Student    G)enerate Transcript    I)dentify Progression Status   L)og out    Q)uit");
+            } else if (loggedAccount instanceof Student) {
                 System.out.println("G)enerate Transcript    I)dentify Progression Status    L)og out    Q)uit");
             }
             String command = scanner.nextLine().toUpperCase();
 
-            switch (command){
-                case "A":
-                {
-                    if(loggedAccount instanceof Student){
+            switch (command) {
+                case "A": {
+                    if (loggedAccount instanceof Student) {
                         System.out.println("You have no permission to use this command");
                         continue;
                     }
@@ -32,15 +31,16 @@ class RecordsSystemSimulation{
                     command = scanner.nextLine().toUpperCase();
                     switch (command) {
 
-                        case "M" :
-                        {
-                            String[] arguments = getInput("Programme Code,Module Code,Module Name,Year,Semester,Professor Name,Credits".split(","));
-                            if(arguments == null){
+                        case "M": {
+                            String[] arguments = getInput(
+                                    "Programme Code,Module Code,Module Name,Year,Semester,Professor Name,Credits"
+                                            .split(","));
+                            if (arguments == null) {
                                 continue;
                             }
                             String programmeCode = arguments[0].toUpperCase();
                             Programme programme = findProgramme(programmeCode);
-                            if(programme == null){
+                            if (programme == null) {
                                 System.out.println("No such program exists");
                                 continue;
                             }
@@ -54,10 +54,9 @@ class RecordsSystemSimulation{
                             break;
                         }
 
-                        case "P":
-                        {
+                        case "P": {
                             String[] arguments = getInput("Programme Code,Programme Name".split(","));
-                            if(arguments == null){
+                            if (arguments == null) {
                                 continue;
                             }
                             String code = arguments[0].toUpperCase();
@@ -65,15 +64,14 @@ class RecordsSystemSimulation{
                             programmes.add(new Programme(code, name));
                             break;
                         }
-                        case "G":
-                        {
+                        case "G": {
                             String[] arguments = getInput("Programme Code,Student ID,Module Code,Grade".split(","));
-                            if(arguments == null){
+                            if (arguments == null) {
                                 continue;
                             }
                             String programmeCode = arguments[0].toUpperCase();
                             Programme programme = findProgramme(programmeCode);
-                            if(programme == null){
+                            if (programme == null) {
                                 System.out.println("No such program exists");
                                 continue;
                             }
@@ -88,23 +86,24 @@ class RecordsSystemSimulation{
                     }
                     break;
                 }
-                case "R":
-                {
-                    if(loggedAccount instanceof Student){
+                case "R": {
+                    if (loggedAccount instanceof Student) {
                         System.out.println("You have no access to this command");
                         continue;
                     }
                     String[] arguments = getInput("Student Name,Student ID,Year,Semester,Programme Code".split(","));
-                    if(arguments == null){
+                    if (arguments == null) {
                         continue;
                     }
                     String name = arguments[0];
                     int id = Integer.parseInt(arguments[1]);
-                    int year = Integer.parseInt(arguments[2]);;
-                    int semester = Integer.parseInt(arguments[3]);;
+                    int year = Integer.parseInt(arguments[2]);
+                    ;
+                    int semester = Integer.parseInt(arguments[3]);
+                    ;
                     String programmeCode = arguments[4].toUpperCase();
                     Programme programme = findProgramme(programmeCode);
-                    if(programme == null){
+                    if (programme == null) {
                         System.out.println("No such program exists");
                         continue;
                     }
@@ -113,16 +112,15 @@ class RecordsSystemSimulation{
                     accounts.add(student);
                     break;
                 }
-                
-                case "G":
-                {
+
+                case "G": {
                     String[] arguments = getInput("Programme Code,Student ID".split(","));
-                    if(arguments == null){
+                    if (arguments == null) {
                         continue;
                     }
                     String programmeCode = arguments[0].toUpperCase();
                     Programme programme = findProgramme(programmeCode);
-                    if(programme == null){
+                    if (programme == null) {
                         System.out.println("No such program exists");
                         continue;
                     }
@@ -131,35 +129,32 @@ class RecordsSystemSimulation{
                     student.printTranscript();
                     break;
                 }
-                
-                case "I":
-                {
+
+                case "I": {
                     String[] arguments = getInput("Programme Code,Student ID".split(","));
-                    if(arguments == null){
+                    if (arguments == null) {
                         continue;
                     }
                     String programmeCode = arguments[0].toUpperCase();
                     Programme programme = findProgramme(programmeCode);
-                    if(programme == null){
+                    if (programme == null) {
                         System.out.println("No such program exists");
                         continue;
                     }
                     int id = Integer.parseInt(arguments[1]);
                     Student student = programme.getStudent(id);
-                    if(student.identifyProgressionStatus()){
+                    if (student.identifyProgressionStatus()) {
                         System.out.println("You passed.");
-                    }
-                    else{
+                    } else {
                         System.out.println("You have not passed.");
                     }
                     break;
                 }
-                case "L":{
+                case "L": {
                     login();
                     break;
                 }
-                case "Q":
-                {
+                case "Q": {
                     more = false;
                     break;
                 }
@@ -168,10 +163,10 @@ class RecordsSystemSimulation{
         scanner.close();
     }
 
-    public static Programme findProgramme(String programmeCode){
+    public static Programme findProgramme(String programmeCode) {
         Programme chosenProgramme = null;
         for (Programme programme : programmes) {
-            if(programme.getCode().equals(programmeCode)){
+            if (programme.getCode().equals(programmeCode)) {
                 chosenProgramme = programme;
                 break;
             }
@@ -179,34 +174,33 @@ class RecordsSystemSimulation{
         return chosenProgramme;
     }
 
-    public static Account findAccount(String login){
+    public static Account findAccount(String login) {
         Account chosenAccount = null;
         for (int i = 0; i < accounts.size(); i++) {
-            if(accounts.get(i).getLogin().equals(login)){
+            if (accounts.get(i).getLogin().equals(login)) {
                 chosenAccount = accounts.get(i);
             }
         }
         return chosenAccount;
     }
 
-    public static void login(){
+    public static void login() {
         boolean done = false;
-        while(!done){
+        while (!done) {
             System.out.println("R)egister as faculty   L)ogin");
             String command = scanner.nextLine().toUpperCase();
             switch (command) {
-                case "R":
-                {
+                case "R": {
                     String[] arguments = getInput("Name,Login,Password,Programme Code".split(","));
-                    if(arguments == null){
+                    if (arguments == null) {
                         continue;
                     }
-                    String name =  arguments[0];
-                    String login =  arguments[1];
-                    String password =  arguments[2];
+                    String name = arguments[0];
+                    String login = arguments[1];
+                    String password = arguments[2];
                     String programmeCode = arguments[3].toUpperCase();
                     Programme programme = findProgramme(programmeCode);
-                    if(programme == null){
+                    if (programme == null) {
                         System.out.println("No such program exists");
                         continue;
                     }
@@ -214,20 +208,19 @@ class RecordsSystemSimulation{
                     done = true;
                     break;
                 }
-                case "L":
-                {
+                case "L": {
                     String[] arguments = getInput("Login,Password".split(","));
-                    if(arguments == null){
+                    if (arguments == null) {
                         continue;
                     }
-                    String login =  arguments[0];
-                    String password =  arguments[1];
+                    String login = arguments[0];
+                    String password = arguments[1];
                     Account account = findAccount(login);
-                    if(account == null){
+                    if (account == null) {
                         continue;
                     }
 
-                    if(account.login(password)){
+                    if (account.login(password)) {
                         loggedAccount = account;
                     }
                     done = true;
@@ -237,14 +230,14 @@ class RecordsSystemSimulation{
         }
     }
 
-    public static String[] getInput(String[] argumentNames){
+    public static String[] getInput(String[] argumentNames) {
         String line = "";
-        for (String name : argumentNames){
+        for (String name : argumentNames) {
             line += "[" + name + "], ";
         }
         System.out.println(line.substring(0, line.length() - 2));
         String[] arguments = scanner.nextLine().split(",");
-        if(arguments.length < argumentNames.length){
+        if (arguments.length < argumentNames.length) {
             System.out.println("Please input more arguments or separate them with commas");
             return null;
         }

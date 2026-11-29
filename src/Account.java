@@ -7,12 +7,11 @@ abstract public class Account {
     protected String password;
     protected Programme programme;
 
-    public Account(String name, Programme programme, String login, String password){
+    public Account(String name, Programme programme, String login, String password) {
         this.name = name;
-        if(logins.indexOf(login) != -1){
+        if (logins.indexOf(login) != -1) {
             this.login = login + Integer.toString(logins.size());
-        }
-        else{
+        } else {
             logins.add(login);
             this.login = login;
         }
@@ -20,34 +19,34 @@ abstract public class Account {
         this.programme = programme;
     }
 
-    public String getName(){
+    public String getName() {
         return name;
     }
 
-    public Programme getProgramme(){
+    public Programme getProgramme() {
         return programme;
     }
 
-    public String getLogin(){
+    public String getLogin() {
         return login;
     }
 
-    public boolean login(String password){
-        if(password.equals(this.password)){
+    public boolean login(String password) {
+        if (password.equals(this.password)) {
             System.out.println("Logged in");
             return true;
         }
         return false;
     }
 
-    public void changePassword(String oldPassword, String newPassword){
-        if(oldPassword.equals(this.password)){
+    public void changePassword(String oldPassword, String newPassword) {
+        if (oldPassword.equals(this.password)) {
             this.password = newPassword;
         }
     }
 
-    @Override 
-    public String toString(){
+    @Override
+    public String toString() {
         return name + " Account";
     }
 }

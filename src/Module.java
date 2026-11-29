@@ -24,22 +24,22 @@ public class Module {
         return name;
     }
 
-    public int getYear(){
+    public int getYear() {
         return year;
     }
 
-    public int getSemester(){
+    public int getSemester() {
         return semester;
     }
-    
-    public int getCredits(){
+
+    public int getCredits() {
         return credits;
     }
 
-    @Override 
-    public Object clone() throws CloneNotSupportedException{
+    @Override
+    public Object clone() throws CloneNotSupportedException {
         return super.clone();
-    }    
+    }
 
     @Override
     public String toString() {

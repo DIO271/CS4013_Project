@@ -1,7 +1,7 @@
 import java.rmi.StubNotFoundException;
 import java.util.ArrayList;
 
-public class Programme{
+public class Programme {
     private String name;
     private String programmeCode;
     private ArrayList<Student> students;
@@ -14,7 +14,7 @@ public class Programme{
         students = new ArrayList<Student>();
         modules = new ArrayList<Module>();
     }
-    
+
     public Programme(String programmeCode, String name, double passingQCA) {
         this.programmeCode = programmeCode;
         this.name = name;
@@ -23,46 +23,46 @@ public class Programme{
         this.passingQCA = passingQCA;
     }
 
-    public String getCode(){
+    public String getCode() {
         return programmeCode;
     }
-    
-    public String getName(){
+
+    public String getName() {
         return name;
     }
 
-    public Student getStudent(int studentId){
+    public Student getStudent(int studentId) {
         for (Student student : students) {
-            if(student.getID() == studentId){
+            if (student.getID() == studentId) {
                 return student;
             }
         }
         return null;
     }
 
-    public Module getModule(String moduleCode){
+    public Module getModule(String moduleCode) {
         for (Module module : modules) {
-            if(module.getCode().equals(moduleCode)){
+            if (module.getCode().equals(moduleCode)) {
                 return module;
             }
         }
         return null;
     }
 
-    public void addModule(Module module){
+    public void addModule(Module module) {
         modules.add(module);
     }
 
-    public void addStudent(Student student){
+    public void addStudent(Student student) {
         students.add(student);
     }
-    
-    public double getPassingQCA(){
+
+    public double getPassingQCA() {
         return passingQCA;
     }
 
     @Override
-    public String toString(){
+    public String toString() {
         return name;
     }
 }

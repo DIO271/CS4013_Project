@@ -3,16 +3,15 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 import java.util.Random;
 
-public class Test
-{
-    public static void main(String[] args){
+public class Test {
+    public static void main(String[] args) {
         Student me = new Student("Conor Heffernan", 25442872, 2, 1, new Programme("LM124", "Common Entry Mathematics"));
         System.out.println("Student Object Created");
         Random rng = new Random();
-        try{
+        try {
             Scanner input = new Scanner(new File("modules.csv"));
             System.out.println("File Opened");
-            while(input.hasNext()){
+            while (input.hasNext()) {
                 String line = input.nextLine();
                 String[] details = line.split(",");
                 String code = details[1];
@@ -28,7 +27,7 @@ public class Test
             me.printTranscript();
             System.out.println("Transcript Printed");
             input.close();
-        }catch (FileNotFoundException e){
+        } catch (FileNotFoundException e) {
             System.err.println("Error reading the modules.csv file\n" + e);
         }
     }
