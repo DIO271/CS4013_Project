@@ -3,12 +3,14 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
+import java.nio.file.Paths;
 
 class Simulation {
     static ArrayList<Programme> programmes = new ArrayList<Programme>();
     static ArrayList<Account> accounts = new ArrayList<Account>();
     static Account loggedAccount;
     static Scanner scanner = new Scanner(System.in);
+    static String csvPath = "csv";
 
     public static void main(String[] args) {
         boolean more = true;
@@ -312,7 +314,7 @@ class Simulation {
         Random rng = new Random();
 
         try {
-            Scanner input = new Scanner(new File("programmes.csv"));
+            Scanner input = new Scanner(new File(Paths.get(csvPath, "programmes.csv").toString()));
             while (input.hasNext()) {
                 String[] details = input.nextLine().split(",");
                 String code = details[1].trim().toUpperCase();
@@ -321,11 +323,11 @@ class Simulation {
             }
             input.close();
         } catch (FileNotFoundException e) {
-            System.err.println("Error reading the modules.csv file\n" + e);
+            System.err.println("Error reading the programmes.csv file\n" + e);
         }
 
         try {
-            Scanner input = new Scanner(new File("students.csv"));
+            Scanner input = new Scanner(Paths.get(csvPath, "students.csv").toFile());
             while (input.hasNext()) {
                 String[] details = input.nextLine().split(",");
                 String name = details[1];
@@ -339,11 +341,11 @@ class Simulation {
             }
             input.close();
         } catch (FileNotFoundException e) {
-            System.err.println("Error reading the modules.csv file\n" + e);
+            System.err.println("Error reading the students.csv file\n" + e);
         }
 
         try {
-            Scanner input = new Scanner(new File("modules_lm124.csv"));
+            Scanner input = new Scanner(Paths.get(csvPath, "modules_lm124.csv").toFile());
             while (input.hasNext()) {
                 String line = input.nextLine();
                 String[] details = line.split(",");
@@ -361,11 +363,11 @@ class Simulation {
             }
             input.close();
         } catch (FileNotFoundException e) {
-            System.err.println("Error reading the modules.csv file\n" + e);
+            System.err.println("Error reading the modules_lm124.csv file\n" + e);
         }
 
         try {
-            Scanner input = new Scanner(new File("modules_lm121.csv"));
+            Scanner input = new Scanner(Paths.get(csvPath, "modules_lm121.csv").toFile());
             while (input.hasNext()) {
                 String line = input.nextLine();
                 String[] details = line.split(",");
@@ -383,7 +385,7 @@ class Simulation {
             }
             input.close();
         } catch (FileNotFoundException e) {
-            System.err.println("Error reading the modules.csv file\n" + e);
+            System.err.println("Error reading the modules_lm121.csv file\n" + e);
         }
     }
 
