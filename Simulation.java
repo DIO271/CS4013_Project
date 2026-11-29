@@ -5,59 +5,88 @@ import java.util.Random;
 import java.util.Scanner;
 
 class Simulation{
-    static ArrayList<Programme> programmes = new ArrayList<>();
-    static ArrayList<Account> accounts = new ArrayList<>();
-    static ArrayList<Student> students = new ArrayList<>();
-    static Account loggedAccount = null;
+    static ArrayList<Programme> programmes = new ArrayList<Programme>();
+    static ArrayList<Account> accounts = new ArrayList<Account>();
+    static Account loggedAccount;
+    static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args){
-        addDetails();
-        Scanner scanner = new Scanner(System.in);
         boolean more = true;
+        addDetails();
+        accounts.add(new Faculty("Admin", new Programme("0", "null"), "admin", "admin"));
+        login();
 
         while(more){
-            System.out.println("L)ogin  A)dd    R)egister Student    G)enerate Transcript    I)dentify Progression Status    Q)uit");
+            if(loggedAccount instanceof Faculty){
+                System.out.println("A)dd    R)egister Student    G)enerate Transcript    I)dentify Progression Status   L)og out    Q)uit");
+            }
+            else if (loggedAccount instanceof Student){
+                System.out.println("G)enerate Transcript    I)dentify Progression Status  C)alculate QCA  L)og out    Q)uit");
+            }
             String command = scanner.nextLine().toUpperCase();
 
             switch (command){
-
-                case "L":
-                    {
-                        login(scanner);
-                    }
-
                 case "A":
                     {
-                        System.out.println("M)odule P)rogramme");
+                        if(loggedAccount instanceof Student){
+                            System.out.println("You have no permission to use this command");
+                            continue;
+                        }
+                        System.out.println("M)odule P)rogramme G)rade");
                         command = scanner.nextLine().toUpperCase();
                         switch (command) {
 
                             case "M" :
                                 {
-                                    System.out.println("[Programme Code], [Module Code], [Module Name], [Year], [Semester], [Professor Name], [Credits]");
-                                    String[] arguments = scanner.nextLine().split(",");
-                                    String programmeCode = arguments[0].trim().toUpperCase();
-                                    Programme programme = findProgramme(programmeCode);
-                                    if(programme.getCode().equals("0000")){
+                                    String[] arguments = getInput("Programme Code,Module Code,Module Name,Year,Semester,Professor Name,Credits".split(","));
+                                    if(arguments == null){
                                         continue;
                                     }
-                                    String code = arguments[1].trim().toUpperCase();
-                                    String name = arguments[2].trim();
-                                    int year = Integer.parseInt(arguments[3].trim());
-                                    int semester = Integer.parseInt(arguments[4].trim());
-                                    String profName = arguments[5].trim();
-                                    int credits = Integer.parseInt(arguments[6].trim());
+                                    String programmeCode = arguments[0].toUpperCase();
+                                    Programme programme = findProgramme(programmeCode);
+                                    if(programme == null){
+                                        System.out.println("No such program exists");
+                                        continue;
+                                    }
+                                    String code = arguments[1].toUpperCase();
+                                    String name = arguments[2];
+                                    int year = Integer.parseInt(arguments[3]);
+                                    int semester = Integer.parseInt(arguments[4]);
+                                    String profName = arguments[5];
+                                    int credits = Integer.parseInt(arguments[6]);
                                     programme.addModule(new Module(code, name, year, semester, profName, credits));
                                     break;
                                 }
 
                             case "P":
                                 {
-                                    System.out.println("[Programme Code], [Programme Name]");
-                                    String[] arguments = scanner.nextLine().split(",");
-                                    String code = arguments[0].trim().toUpperCase();
-                                    String name = arguments[1].trim();
+                                    String[] arguments = getInput("Programme Code,Programme Name".split(","));
+                                    if(arguments == null){
+                                        continue;
+                                    }
+                                    String code = arguments[0].toUpperCase();
+                                    String name = arguments[1];
                                     programmes.add(new Programme(code, name));
+                                    break;
+                                }
+                            case "G":
+                                {
+                                    String[] arguments = getInput("Programme Code,Student ID,Module Code,Grade".split(","));
+                                    if(arguments == null){
+                                        continue;
+                                    }
+                                    String programmeCode = arguments[0].toUpperCase();
+                                    Programme programme = findProgramme(programmeCode);
+                                    if(programme == null){
+                                        System.out.println("No such program exists");
+                                        continue;
+                                    }
+                                    int studentId = Integer.parseInt(arguments[1]);
+                                    Student student = programme.getStudent(studentId);
+                                    String moduleCode = arguments[2];
+                                    Module module = programme.getModule(moduleCode);
+                                    double grade = Double.parseDouble(arguments[3]);
+                                    student.addResult(module, grade);
                                     break;
                                 }
                         }
@@ -65,15 +94,22 @@ class Simulation{
                     }
                 case "R":
                     {
-                        System.out.println("[Student Name], [Student ID], [Year], [Semester], [Programme Code]");
-                        String[] arguments = scanner.nextLine().split(",");
-                        String name = arguments[0].trim();
-                        int id = Integer.parseInt(arguments[1].trim());
-                        int year = Integer.parseInt(arguments[2].trim());;
-                        int semester = Integer.parseInt(arguments[3].trim());;
-                        String programmeCode = arguments[4].trim().toUpperCase();
+                        if(loggedAccount instanceof Student){
+                            System.out.println("You have no access to this command");
+                            continue;
+                        }
+                        String[] arguments = getInput("Student Name,Student ID,Year,Semester,Programme Code".split(","));
+                        if(arguments == null){
+                            continue;
+                        }
+                        String name = arguments[0];
+                        int id = Integer.parseInt(arguments[1]);
+                        int year = Integer.parseInt(arguments[2]);;
+                        int semester = Integer.parseInt(arguments[3]);;
+                        String programmeCode = arguments[4].toUpperCase();
                         Programme programme = findProgramme(programmeCode);
-                        if(programme.getCode().equals("0000")){
+                        if(programme == null){
+                            System.out.println("No such program exists");
                             continue;
                         }
                         Student student = new Student(name, id, year, semester, programme);
@@ -84,37 +120,105 @@ class Simulation{
 
                 case "G":
                     {
-                        System.out.println("[Programme Code], [Student ID]");
-                        String[] arguments = scanner.nextLine().split(",");
-                        String programmeCode = arguments[0].trim().toUpperCase();
-                        Programme programme = findProgramme(programmeCode);
-                        if(programme.getCode().equals("0000")){
-                            continue;
+                        if (loggedAccount instanceof Faculty){
+                            String[] arguments = getInput("Programme Code,Student ID".split(","));
+                            if(arguments == null){
+                                continue;
+                            }
+                            String programmeCode = arguments[0].toUpperCase();
+                            Programme programme = findProgramme(programmeCode);
+                            if(programme == null){
+                                System.out.println("No such program exists");
+                                continue;
+                            }
+                            int id = Integer.parseInt(arguments[1]);
+                            Student student = programme.getStudent(id);
+                            student.printTranscript();
+                            break;
+                        }else if (loggedAccount instanceof Student){
+                            Student current = (Student) loggedAccount;
+                            current.printTranscript();
+                            break;
                         }
-                        int id = Integer.parseInt(arguments[1].trim());
-                        Student student = programme.getStudent(id);
-                        student.printTranscript();
-                        break;
                     }
 
                 case "I":
                     {
-                        System.out.println("[Programme Code], [Student ID]");
-                        String[] arguments = scanner.nextLine().split(",");
-                        String programmeCode = arguments[0].trim().toUpperCase();
-                        Programme programme = findProgramme(programmeCode);
-                        if(programme.getCode().equals("0000")){
+                        if (loggedAccount instanceof Faculty){
+                            String[] arguments = getInput("Programme Code,Student ID".split(","));
+                            if(arguments == null){
+                                continue;
+                            }
+                            String programmeCode = arguments[0].toUpperCase();
+                            Programme programme = findProgramme(programmeCode);
+                            if(programme == null){
+                                System.out.println("No such program exists");
+                                continue;
+                            }
+                            int id = Integer.parseInt(arguments[1]);
+                            Student student = programme.getStudent(id);
+                            if(student.identifyProgressionStatus()){
+                                System.out.println("You passed.");
+                            }
+                            else{
+                                System.out.println("You have not passed.");
+                            }
+                            break;
+                        } else if (loggedAccount instanceof Student){
+                            Student current = (Student) loggedAccount;
+                            if(current.identifyProgressionStatus()){
+                                System.out.println("You passed.");
+                            }
+                            else{
+                                System.out.println("You have not passed.");
+                            }
+                            break;
+                        }
+                    }
+                case "C":
+                    {
+                        if(loggedAccount instanceof Faculty){
+                            System.out.println("You have no permission to use this command");
                             continue;
+                        }else if(loggedAccount instanceof Student){
+                            Student current = (Student) loggedAccount;
+                            System.out.println("S)emester O)verall");
+                            command = scanner.nextLine().toUpperCase();
+                            switch (command) {
+                                case "S":
+                                    {
+                                        String[] arguments = getInput("Year,Semester".split(","));
+                                        if(arguments == null){
+                                            continue;
+                                        }
+                                        int year = Integer.parseInt(arguments[0]);
+                                        int semester = Integer.parseInt(arguments[1]);
+                                        if(year > current.getYear()||year < 1){
+                                            System.out.println("Not a valid year.");
+                                            continue;
+                                        }else if(semester < 1 || semester > 2){
+                                            System.out.println("Not a valid semester");
+                                            continue;
+                                        }else if(year == current.getYear() && semester > current.getSemester()){
+                                            System.out.println("You have not yet received results for this semester");
+                                            continue;
+                                        }else{
+                                            System.out.printf("QCA for Year %d, Semester %d: %.2f\n",year, semester, current.calculateQCA(year, semester));
+                                        }
+                                        break;
+                                    }
+                                case "O":
+                                    {
+                                        System.out.printf("Overall QCA is: %.2f\n", current.calculateCumulativeQCA(current.getYear(),current.getSemester()));
+                                        break;
+                                    }
+                            }
                         }
-                        int id = Integer.parseInt(arguments[1].trim());
-                        Student student = programme.getStudent(id);
-                        System.out.printf("\nPROGRESSION STATUS:\nYear %d, Semester %d\nPassing QCA: %.2f\nYour QCA:    %.2f\n",student.getYear(), student.getSemester(), programme.getPassingQCA(), student.calculateQCA(student.getYear(),student.getSemester()));
-                        if(student.identifyProgressionStatus()){
-                            System.out.println("You have passed.");
-                        }
-                        else{
-                            System.out.println("You have not passed.");
-                        }
+                        break;
+                    }
+                case "L":
+                    {
+                        login();
                         break;
                     }
                 case "Q":
@@ -128,9 +232,9 @@ class Simulation{
     }
 
     public static Programme findProgramme(String programmeCode){
-        Programme chosenProgramme = new Programme("0000", "Null");
+        Programme chosenProgramme = null;
         for (Programme programme : programmes) {
-            if(programme.getCode().trim().equalsIgnoreCase(programmeCode.trim())){
+            if(programme.getCode().equals(programmeCode)){
                 chosenProgramme = programme;
                 break;
             }
@@ -148,22 +252,25 @@ class Simulation{
         return chosenAccount;
     }
 
-    public static void login(Scanner scanner){
+    public static void login(){
         boolean done = false;
         while(!done){
-            System.out.println("R)egister   L)ogin");
+            System.out.println("R)egister as faculty   L)ogin");
             String command = scanner.nextLine().toUpperCase();
             switch (command) {
                 case "R":
                     {
-                        System.out.println("[Name], [Login], [Password], [Programme Code]");
-                        String[] arguments = scanner.nextLine().split(",");
-                        String name =  arguments[0].trim();
-                        String login =  arguments[1].trim();
-                        String password =  arguments[2].trim();
-                        String programmeCode = arguments[3].trim().toUpperCase();
+                        String[] arguments = getInput("Name,Login,Password,Programme Code".split(","));
+                        if(arguments == null){
+                            continue;
+                        }
+                        String name =  arguments[0];
+                        String login =  arguments[1];
+                        String password =  arguments[2];
+                        String programmeCode = arguments[3].toUpperCase();
                         Programme programme = findProgramme(programmeCode);
-                        if(programme.getCode().equals("0000")){
+                        if(programme == null){
+                            System.out.println("No such program exists");
                             continue;
                         }
                         accounts.add(new Faculty(name, programme, login, password));
@@ -172,11 +279,17 @@ class Simulation{
                     }
                 case "L":
                     {
-                        System.out.println("[Login], [Password]");
-                        String[] arguments = scanner.nextLine().split(",");
-                        String login =  arguments[0].trim();
-                        String password =  arguments[1].trim();
+                        String[] arguments = getInput("Login,Password".split(","));
+                        if(arguments == null){
+                            continue;
+                        }
+                        String login =  arguments[0];
+                        String password =  arguments[1];
                         Account account = findAccount(login);
+                        if(account == null){
+                            continue;
+                        }
+
                         if(account.login(password)){
                             loggedAccount = account;
                         }
@@ -185,6 +298,23 @@ class Simulation{
                     }
             }
         }
+    }
+
+    public static String[] getInput(String[] argumentNames){
+        String line = "";
+        for (String name : argumentNames){
+            line += "[" + name + "], ";
+        }
+        System.out.println(line.substring(0, line.length() - 2));
+        String[] arguments = scanner.nextLine().split(",");
+        if(arguments.length < argumentNames.length){
+            System.out.println("Please input more arguments or separate them with commas");
+            return null;
+        }
+        for (int i = 0; i < arguments.length; i++) {
+            arguments[i] = arguments[i].trim();
+        }
+        return arguments;
     }
 
     public static void addDetails(){
@@ -236,13 +366,13 @@ class Simulation{
                 programmes.get(0).addModule(module);
                 programmes.get(0).getStudent(25442872).addResult(module, 30.00 + rng.nextInt(71));
                 programmes.get(0).getStudent(25447955).addResult(module, 30.00 + rng.nextInt(71));
-                
+
             }
             input.close();
         }catch (FileNotFoundException e){
             System.err.println("Error reading the modules.csv file\n" + e);
         }
-        
+
         try{
             Scanner input = new Scanner(new File("modules_lm121.csv"));
             while(input.hasNext()){
@@ -258,7 +388,7 @@ class Simulation{
                 programmes.get(1).addModule(module);
                 programmes.get(1).getStudent(25464183).addResult(module, 30.00 + rng.nextInt(71));
                 programmes.get(1).getStudent(25426974).addResult(module, 30.00 + rng.nextInt(71));
-                
+
             }
             input.close();
         }catch (FileNotFoundException e){
