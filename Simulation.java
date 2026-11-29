@@ -157,16 +157,22 @@ class Simulation {
                         }
                         int id = Integer.parseInt(arguments[1]);
                         Student student = programme.getStudent(id);
+                        System.out.println("Progression Status:");
+                        System.out.printf("Passing QCA:   %.2f\n", programme.getPassingQCA());
+                        System.out.printf("Student's QCA: %.2f\n", student.calculateQCA(student.getYear(),student.getSemester()));
                         if (student.identifyProgressionStatus()) {
-                            System.out.println("You passed.");
+                            System.out.println("Student has passed the current semester.");
                         } else {
-                            System.out.println("You have not passed.");
+                            System.out.println("Student has not passed the current semester");
                         }
                         break;
                     } else if (loggedAccount instanceof Student) {
                         Student current = (Student) loggedAccount;
+                        System.out.println("Progression Status:");
+                        System.out.printf("Passing QCA: %.2f\n", current.getProgramme().getPassingQCA());
+                        System.out.printf("Your QCA:    %.2f\n", current.calculateQCA(current.getYear(),current.getSemester()));
                         if (current.identifyProgressionStatus()) {
-                            System.out.println("You passed.");
+                            System.out.println("You have passed.");
                         } else {
                             System.out.println("You have not passed.");
                         }
@@ -268,7 +274,6 @@ class Simulation {
                         continue;
                     }
                     accounts.add(new Faculty(name, programme, login, password));
-                    done = true;
                     break;
                 }
                 case "L": {
@@ -285,6 +290,9 @@ class Simulation {
 
                     if (account.login(password)) {
                         loggedAccount = account;
+                    }else{
+                        System.out.println("Incorrect Password");
+                        continue;
                     }
                     done = true;
                     break;
@@ -317,7 +325,6 @@ class Simulation {
     public static void addDetails() {
         Random rng = new Random();
         String csv;
-
         csv = "programmes.csv";
         try {
             Scanner input = new Scanner(getCsv(csv));
@@ -390,6 +397,28 @@ class Simulation {
                 programmes.get(1).addModule(module);
                 programmes.get(1).getStudent(25464183).addResult(module, 30.00 + rng.nextInt(71));
                 programmes.get(1).getStudent(25426974).addResult(module, 30.00 + rng.nextInt(71));
+
+            }
+            input.close();
+        } catch (FileNotFoundException e) {
+            System.err.printf("Error reading the %s file\n" + e, csv);
+        }
+        
+        csv = "modules_lm123.csv";
+        try {
+            Scanner input = new Scanner(getCsv(csv));
+            while (input.hasNext()) {
+                String line = input.nextLine();
+                String[] details = line.split(",");
+                String code = details[1];
+                String name = details[2];
+                int year = Integer.parseInt(details[3]);
+                int semester = Integer.parseInt(details[4]);
+                String professor = details[5];
+                int credits = Integer.parseInt(details[6]);
+                Module module = new Module(code, name, year, semester, professor, credits);
+                programmes.get(2).addModule(module);
+                programmes.get(2).getStudent(25555555).addResult(module, 30.00 + rng.nextInt(71));
 
             }
             input.close();

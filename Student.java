@@ -88,7 +88,7 @@ public class Student extends Account {
             for (ModuleResult result : grades) {
                 Module m = result.getModule();
                 if (m.getYear() == year && m.getSemester() == sem) {
-                    System.out.printf("|%-6s       %-50s             %s      %d       |                           |\n",
+                    System.out.printf("|%-6s       %-50s             %-2s      %-2d      |                           |\n",
                             m.getCode(), m.getName(), result.getGrade(), m.getCredits());
                 }
             }
