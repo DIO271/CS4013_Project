@@ -3,14 +3,21 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class Student extends Account{
-    private String name;
-    private int id;
+    final private int id;
     private int year;
     private int semester;
     private ArrayList<ModuleResult> grades;
 
-    public Student(String name, int id, int year, int semester, Programme programme) {
-        super(name, programme);
+    public Student(String name, int id, int year, int semester, Programme programme, String login, String password) {
+        super(name, programme, login, password);
+        this.id = id;
+        this.year = year;
+        this.semester = semester;
+        this.grades = new ArrayList<>();
+    }
+
+    public Student(String name, int id, int year, int semester, Programme programme){
+        super(name, programme, name.split(" ")[0]+id, "ULpassword");
         this.id = id;
         this.year = year;
         this.semester = semester;
@@ -34,7 +41,7 @@ public class Student extends Account{
     }
 
     public boolean identifyProgressionStatus(){
-        return (calculateQCA(year, semester) >= super.getProgramme().getPassingQCA());
+        return (calculateQCA(year, semester) >= getProgramme().getPassingQCA());
     }
     
     public void printTranscript(){
@@ -48,8 +55,8 @@ public class Student extends Account{
         System.out.printf("|%s                          Student Full Transcript                                       %8d             |\n", date.format(formatter), id);
         System.out.printf("|                                                                                                                        |\n");
         System.out.printf("+------------------------------------------------------------------------------------------------------------------------+\n");
-        System.out.printf("Name: %s\n\n", super.getName());
-        System.out.printf("Course: %s - %s\n\n", super.getProgramme().getCode(), super.getProgramme().getName());
+        System.out.printf("Name: %s\n\n", getName());
+        System.out.printf("Course: %s - %s\n\n", getProgramme().getCode(), getProgramme().getName());
         for(int i = 1; i <= (2*year - semester%2); i++){
             int year;
             int sem;
@@ -61,13 +68,14 @@ public class Student extends Account{
                 sem = 1;
             }
             System.out.printf("+--------------------------------------------------------------------------------------------+---------------------------+\n");
-            System.out.printf("| Year %d         Semester %d                                                                  |         Session    To-Date|\n", year, i);
+            System.out.printf("| Year %d         Semester %d                                                                  |         Session    To-Date|\n", year, sem);
             System.out.printf("|                                                                                            |                           |\n");
             System.out.printf("|Module       Title                                                        Grade   Credits   |QCA      %.2f       %.2f   |\n", calculateQCA(year, sem), calculateCumulativeQCA(year, sem));
             System.out.printf("|                                                                                            |                           |\n");
-            for(ModuleResult m: grades){
-                if(m.getModule().getYear() == year && m.getModule().getSemester() == sem){
-                    System.out.printf("|%-6s       %-50s             %s      %d       |                           |\n", m.getModule().getCode(), m.getModule().getName(), m.getGrade(), m.getModule().getCredits());
+            for(ModuleResult result: grades){
+                Module m = result.getModule();
+                if(m.getYear() == year && m.getSemester() == sem){
+                    System.out.printf("|%-6s       %-50s             %s      %d       |                           |\n", m.getCode(), m.getName(), result.getGrade(), m.getCredits());
                 }
             }            
             System.out.printf("+--------------------------------------------------------------------------------------------+---------------------------+\n\n");

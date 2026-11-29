@@ -1,17 +1,22 @@
 import java.util.ArrayList;
 
 abstract public class Account {
-    private String name;
-    private String login;
-    private static ArrayList<String> logins = new ArrayList<String>();
-    private String password;
-    private Programme programme;
+    protected String name;
+    protected String login;
+    protected static ArrayList<String> logins = new ArrayList<String>();
+    protected String password;
+    protected Programme programme;
 
-    public Account(String name, Programme programme){
+    public Account(String name, Programme programme, String login, String password){
         this.name = name;
-        this.login = "account" + Integer.toString(logins.size());
-        logins.add(login);
-        this.password = "ULpassword";
+        if(logins.indexOf(login) != -1){
+            this.login = login + Integer.toString(logins.size());
+        }
+        else{
+            logins.add(login);
+            this.login = login;
+        }
+        this.password = password;
         this.programme = programme;
     }
 

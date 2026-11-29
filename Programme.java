@@ -31,6 +31,24 @@ public class Programme{
         return name;
     }
 
+    public Student getStudent(int studentId){
+        for (Student student : students) {
+            if(student.getID() == studentId){
+                return student;
+            }
+        }
+        return null;
+    }
+
+    public Module getModule(String moduleCode){
+        for (Module module : modules) {
+            if(module.getCode().equals(moduleCode)){
+                return module;
+            }
+        }
+        return null;
+    }
+
     public void addModule(Module module){
         modules.add(module);
     }
@@ -41,15 +59,6 @@ public class Programme{
     
     public double getPassingQCA(){
         return passingQCA;
-    }
-
-    public Student getStudent(int studentId){
-        for (Student student : students) {
-            if(student.getID() == studentId){
-                return student;
-            }
-        }
-        return new Student("Null", 0, 0, 0, null);
     }
 
     @Override
