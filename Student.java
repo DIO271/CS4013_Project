@@ -49,15 +49,6 @@ public class Student extends Account {
         this.semester = semester;
         this.grades = new ArrayList<>();
     }
-
-    /**
-     * Method to get the student's name
-     * 
-     * @return - The student's name as a String
-     */
-    public String getName(){
-        return name;
-    }
    
     /**
      * Method to get the student's ID number

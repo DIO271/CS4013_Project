@@ -6,15 +6,15 @@ import java.util.ArrayList;
 
 abstract public class Account {
     /**Account name.*/
-    protected String name;
+    private String name;
     /**Account login. Used in the login method.*/
-    protected String login;
+    private String login;
     /**List of logins. Used to check if the login is unique.*/
-    protected static ArrayList<String> logins = new ArrayList<String>();
+    private static ArrayList<String> logins = new ArrayList<String>();
     /**Account password. Used in the login method.*/
-    protected String password;
+    private String password;
     /**Programme associated with this accout.*/
-    protected Programme programme;
+    private Programme programme;
 
     /**
      * Accoount constructor.
