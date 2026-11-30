@@ -2,6 +2,9 @@ import java.util.ArrayList;
 
 /**
  * Account is an abstract class used for Student and Faculty.
+ * 
+ * @author Illia Dolia
+ * @version 29/11/2026
 */
 
 abstract public class Account {

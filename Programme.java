@@ -3,7 +3,7 @@ import java.util.ArrayList;
 /**
  * Class which represents a programme of study in UL
  * 
- * @author
+ * @author Dominik Runc, Illia Dolia
  * @version 29/11/2026
  */
 public class Programme {

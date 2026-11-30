@@ -2,6 +2,9 @@ import java.util.ArrayList;
 
 /**
  * Faculty is a class that implements the Account class. It models the faculty, which is distinct from students and has more privileges.
+ * 
+ * @author Illia Dolia, Dominik Runc
+ * @version 29/11/2026
  */
 public class Faculty extends Account {
     /**Modules that the Faculty is associated with*/

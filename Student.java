@@ -5,7 +5,7 @@ import java.util.ArrayList;
 /**
  * Class which represents a University of Limerick student
  * 
- * @author Conor Heffernan
+ * @author Conor Heffernan, Mary O'Grady
  * @version 29/11/2026
  */
 public class Student extends Account {

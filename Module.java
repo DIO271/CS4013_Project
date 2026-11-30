@@ -1,7 +1,7 @@
 /**
  * Class which represents a university Module
  * 
- * @author 
+ * @author Conor Heffernan, Mary O'Grady
  * @version 29/11/2026
  */
 public class Module {

@@ -8,7 +8,7 @@ import java.nio.file.Paths;
  * Simulation is a general class
  * that combines everything else into a console-like interface that allows the user to interact with the records system.
  * 
- * @author Illia Dolia, Dominik Runc, Mary O'Grady, Conor Heffernan
+ * @author Illia Dolia, Dominik Runc, Conor Heffernan
  * @version 29/11/2026
  */
 class Simulation {
