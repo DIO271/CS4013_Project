@@ -1,0 +1,27 @@
+To run our Student records System, run the main method in Simulation.java
+The simulation takes input from the user
+It will be asked for in the form: [arg1],[arg2],[arg3]...
+It takes input in the form: arg1,arg2,arg3...
+you will then be prompted to Register as Faculty or Login
+You can log in as any of the following Students
+
+Student          Login            Password 
+Illia Dolia      Illia25464183    ULpassword
+Dominik Runc     Dominik25426974  ULpassword
+Mary O'Grady     Mary25447955     ULpassword
+Conor Heffernan  Conor254442872   ULpassword
+Matthew Barnes   Matthew25555555  ULpassword
+ 
+You can view any of the students' transcripts, progression status, QCA
+
+There is also an admin login, by typing admin for both login and password
+You can register as faculty with your own login and password, and the login using those details
+As faculty, you can add programmes, register Students to existing programmes (LM121, LM123, LM124 are there by default), add modules to existing programmes, and add grades for students in a module (some modules there by default are CS4013, MS4035, MS4043, MS4403, and MS4613, All LM124 year 2, semester 1)
+
+once you've registered a new student you can login as that student using:
+login: Student's first name + Id number e.g. Conor Heffernan (25442872) -> Conor25442872
+password: ULpassword
+
+any changes made to grades when logged in as faculty will be reflected on a student's transcript
+
+Authors: Illia Dolia, Dominik Runc, Mary O'Grady, Conor Heffernan
