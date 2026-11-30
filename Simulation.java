@@ -5,13 +5,26 @@ import java.util.Random;
 import java.util.Scanner;
 import java.nio.file.Paths;
 
+/**
+ * Simulation is a general class
+ * that combines everything else into a console-like interface that allows the user to interact with the records system.
+ */
 class Simulation {
+    /**A list with existing programmes*/
     static ArrayList<Programme> programmes = new ArrayList<Programme>();
+    /**A list with existing accounts */
     static ArrayList<Account> accounts = new ArrayList<Account>();
+    /**Currently selected account */
     static Account loggedAccount;
+    /**Scanner object for user input */
     static Scanner scanner = new Scanner(System.in);
+    /**Path used to open csv files */
     static String csvPath = "csv";
 
+    /**
+     * The main method prompts the user to input one of the specified commands, and then input arguments depending on the command chosen. 
+     * After this, arguments are used to perform actions like adding a module or generating a transcript
+     */
     public static void main(String[] args) {
         boolean more = true;
         addDetails();
@@ -232,6 +245,12 @@ class Simulation {
         scanner.close();
     }
 
+
+    /**
+     * Method used to find a programme object, given a programme code.
+     * @param programmeCode Programme code inputted by the user.
+     * @return If a programme with the specified code was found, returns the programme object. If no such programme exists - returns null.
+     */
     public static Programme findProgramme(String programmeCode) {
         Programme chosenProgramme = null;
         for (Programme programme : programmes) {
@@ -243,6 +262,11 @@ class Simulation {
         return chosenProgramme;
     }
 
+    /**
+     * Method used to find an account object, given a login.
+     * @param login Login inputted by the user.
+     * @return If an account with the specified login was found, returns the account object. If no such account exists - returns null.
+     */
     public static Account findAccount(String login) {
         Account chosenAccount = null;
         for (int i = 0; i < accounts.size(); i++) {
@@ -253,6 +277,11 @@ class Simulation {
         return chosenAccount;
     }
 
+    /**
+     * Prompts user either to login, or register, if they are a member of faculty. 
+     * Asks for password and login and then verifies if the password is correct for the provided login.
+     * If log in is successful, sets chosenAccount to the account with the specified login.
+     */
     public static void login() {
         boolean done = false;
         while (!done) {
@@ -301,6 +330,11 @@ class Simulation {
         }
     }
 
+    /**
+     * Prints the argument format with the specified argument names. Takes input from the user, splits it into separate arguments and formats it.
+     * @param argumentNames Argument names that will be printed as guidance for the user.
+     * @return An array of strings with formatted arguments that the user has inputted. Returns null if the user did not enter the arguments correctly.
+     */
     public static String[] getInput(String[] argumentNames) {
         String line = "";
         for (String name : argumentNames) {
@@ -318,10 +352,18 @@ class Simulation {
         return arguments;
     }
 
+    /**
+     * Acesses csv files.
+     * @param name csv file name.
+     * @return File object with the specified file name.
+     */
     public static File getCsv(String name) {
         return new File(Paths.get(csvPath, name).toString());
     }
 
+    /**
+     * Adds sample data consisting of programmes, accounts, modules, and randomly generated grades.
+     */
     public static void addDetails() {
         Random rng = new Random();
         String csv;

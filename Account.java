@@ -1,12 +1,28 @@
 import java.util.ArrayList;
 
+/**
+ * Account is an abstract class used for Student and Faculty.
+*/
+
 abstract public class Account {
+    /**Account name.*/
     protected String name;
+    /**Account login. Used in the login method.*/
     protected String login;
+    /**List of logins. Used to check if the login is unique.*/
     protected static ArrayList<String> logins = new ArrayList<String>();
+    /**Account password. Used in the login method.*/
     protected String password;
+    /**Programme associated with this accout.*/
     protected Programme programme;
 
+    /**
+     * Accoount constructor.
+     * @param name Account name.
+     * @param programme Programme associated with this accout.
+     * @param login Account login. If login already exists, a number will be added to it to prevent duplicates.
+     * @param password Account password.
+     */
     public Account(String name, Programme programme, String login, String password) {
         this.name = name;
         if (logins.indexOf(login) != -1) {
@@ -19,18 +35,32 @@ abstract public class Account {
         this.programme = programme;
     }
 
+    /**
+     * Returns account namme.
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns programme associated with this account.
+     */
     public Programme getProgramme() {
         return programme;
     }
 
+    /**
+     * Returns account login.
+     */
     public String getLogin() {
         return login;
     }
 
+    /**
+     * Used to check if password matches the login.
+     * @param password account password.
+     * @return True if login is successful and false if password does not match the login.
+     */
     public boolean login(String password) {
         if (password.equals(this.password)) {
             System.out.println("Logged in");
@@ -39,6 +69,11 @@ abstract public class Account {
         return false;
     }
 
+    /**
+     * Lets the user change their account password. 
+     * @param oldPassword password that will be compared to the current account password to verify that the user is the one to change the password.
+     * @param newPassword new password that will be set if current password equals the entered old password.
+     */
     public void changePassword(String oldPassword, String newPassword) {
         if (oldPassword.equals(this.password)) {
             this.password = newPassword;
