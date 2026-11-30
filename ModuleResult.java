@@ -1,3 +1,9 @@
+/**
+ * Class which represents a result achieved in a particular module
+ * 
+ * @author Mary O'Grady
+ * @version 29/11/2026
+ */
 public class ModuleResult {
     private Module module;
     private double score;
@@ -6,6 +12,9 @@ public class ModuleResult {
 
     /**
      * Constructor for objects of class ModuleResult
+     * 
+     * @param module - The module in which the result was achieved
+     * @param score - The result (out of 100) achieved in the module
      */
     public ModuleResult(Module module, double score) {
         this.module = module;
@@ -13,22 +22,55 @@ public class ModuleResult {
         this.grade = calculateGrade(score);
     }
 
+    /**
+     * Method to get the module in which the result was achieved
+     * 
+     * @return - A reference to the module object representing the module in which the result was achieved
+     */
     public Module getModule() {
         return module;
     }
 
+    /**
+     * Method to get the result achieved in the module
+     * 
+     * @return - The result achieved in the module as a double
+     */
     public double getScore() {
         return score;
     }
+    
+    /**
+     * Method to change the result and re-calculate the grade
+     * 
+     * @param score - the updated result (out of 100)
+     */
+    public void setScore(double score){
+        this.score = score;
+        this.grade = calculateGrade(score);
+    }
 
+    /**
+     * Method to get the grade achieved in the module
+     * 
+     * @return - The grade achieved in the module as a String
+     */
     public String getGrade() {
         return grade;
     }
 
+    /**
+     * Method to get the QPV of the grade achieved in the module
+     * 
+     * @return - The QPV of the grade achieved in the module as a double
+     */
     public double getQPV() {
         return qpv;
     }
 
+    /**
+     * Method which sets the grade and qpv variables according to the result achieved in the module
+     */
     public String calculateGrade(double score) {
         if (0 <= score && score < 30) {
             qpv = 0.00;

@@ -2,12 +2,29 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
+/**
+ * Class which represents a University of Limerick student
+ * 
+ * @author Conor Heffernan
+ * @version 29/11/2026
+ */
 public class Student extends Account {
     final private int id;
     private int year;
     private int semester;
     private ArrayList<ModuleResult> grades;
 
+    /**
+     * Full-Argument Constructor for objects of type Student
+     * 
+     * @param name - The student's name
+     * @param id - The student's ID number
+     * @param year - The student's current year of study
+     * @param semester - The student's current semester
+     * @param programme - The programme in which the tudent is enrolled
+     * @param login - The login used by the student to log into the system
+     * @param password - The password used by the student to log into the system
+     */
     public Student(String name, int id, int year, int semester, Programme programme, String login, String password) {
         super(name, programme, login, password);
         this.id = id;
@@ -16,6 +33,15 @@ public class Student extends Account {
         this.grades = new ArrayList<>();
     }
 
+    /**
+     * Five-Argument Constructor for objects of type Student
+     * 
+     * @param name - The student's name
+     * @param id - The student's ID number
+     * @param year - The student's current year of study
+     * @param semester - The student's current semester
+     * @param programme - The programme in which the tudent is enrolled
+     */
     public Student(String name, int id, int year, int semester, Programme programme) {
         super(name, programme, name.split(" ")[0] + id, "ULpassword");
         this.id = id;
@@ -24,26 +50,71 @@ public class Student extends Account {
         this.grades = new ArrayList<>();
     }
 
+    /**
+     * Method to get the student's name
+     * 
+     * @return - The student's name as a String
+     */
+    public String getName(){
+        return name;
+    }
+   
+    /**
+     * Method to get the student's ID number
+     * 
+     * @return - The student's ID number as an int
+     */
     public int getID() {
         return id;
     }
 
+    /**
+     * Method to get the student's current year of study
+     * 
+     * @return - The student's current year of study as an int
+     */
     public int getYear() {
         return year;
     }
 
+    /**
+     * Method to get the student's current semester
+     * 
+     * @return - The student's current semester as an int
+     */
     public int getSemester() {
         return semester;
     }
 
+    /**
+     * Method which adds a module result method to the student's record
+     * (If the student already has a result stored for that module, it will instead replace the score and re-calculate the grade)
+     * 
+     * @param module - The module in which the result was achieved
+     * @param score - The result achieved
+     */
     public void addResult(Module module, double score) {
+        for(ModuleResult result: grades){
+            if(result.getModule().equals(module)){
+                result.setScore(score);
+                return;
+            }
+        }
         grades.add(new ModuleResult(module, score));
     }
 
+    /**
+     * Method to determine if the student has passed the most recent semester
+     * 
+     * @return - true if their QCA meets the requirements, false if it does not 
+     */
     public boolean identifyProgressionStatus() {
         return (calculateQCA(year, semester) >= getProgramme().getPassingQCA());
     }
 
+    /**
+     * Method which prints a simplified version of a UL Student Transcript based on the student's results to the terminal window
+     */
     public void printTranscript() {
         LocalDate date = LocalDate.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MMM/yyyy");
@@ -97,9 +168,20 @@ public class Student extends Account {
         }
     }
 
+    /**
+     * Method which calculates a student's overall QCA after a certain amount of semesters
+     * The following weightings are used: 
+     * 1st Year QCA: * 0,
+     * 2nd Year QCA: * 1,
+     * 3rd Year QCA: * 2,
+     * 4th Year QCA: * 2
+     * If the student is in 1st Year, it will instead just return their 1st Year QCA
+     * 
+     * @param year - The year to calculate the overall QCA for 
+     * @param semester - The semester to calculate the overall QCA for
+     */
     public double calculateCumulativeQCA(int year, int semester) {
         double total = 0.00;
-        int sem = 2 * year - semester % 2;
         if (year == 1) {
             if (semester == 1) {
                 return calculateQCA(1, 1);
@@ -150,6 +232,12 @@ public class Student extends Account {
         return 0;
     }
 
+    /**
+     * Method to calculate a student's QCA for a specific semester
+     * 
+     * @param year - The year to calculate the QCA for 
+     * @param semester - The semester to calculate the QCA for
+     */
     public double calculateQCA(int year, int semester) {
         double total = 0.00;
         int modules = 0;
