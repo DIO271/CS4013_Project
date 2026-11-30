@@ -1,0 +1,1 @@
+typeSearchIndex = [{"p":"<Unnamed>","l":"Account"},{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"<Unnamed>","l":"Faculty"},{"p":"<Unnamed>","l":"Module"},{"p":"<Unnamed>","l":"ModuleResult"},{"p":"<Unnamed>","l":"Programme"},{"p":"<Unnamed>","l":"Simulation"},{"p":"<Unnamed>","l":"Student"}];updateSearchResults();
